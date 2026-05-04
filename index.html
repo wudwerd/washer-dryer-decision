@@ -410,6 +410,45 @@
       font-weight: 700;
     }
 
+    .sanity {
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sanity-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .sanity-item {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: #fbfcfa;
+      min-height: 142px;
+      box-shadow: 0 10px 24px rgba(22, 32, 41, 0.06);
+    }
+
+    .sanity-item strong {
+      display: block;
+      font-size: 1.05rem;
+      line-height: 1.08;
+    }
+
+    .sanity-item span {
+      display: block;
+      color: var(--muted);
+      margin-top: 0.55rem;
+      font-size: 0.92rem;
+      font-weight: 750;
+    }
+
+    .sanity-item.caveat {
+      border-color: rgba(216, 74, 58, 0.38);
+      background: #fff8f5;
+    }
+
     .mini-specs {
       display: flex;
       flex-wrap: wrap;
@@ -650,6 +689,10 @@
         grid-template-columns: 1fr;
       }
 
+      .sanity-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
       .section-title {
         display: block;
       }
@@ -693,6 +736,10 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
+      .sanity-grid {
+        grid-template-columns: 1fr;
+      }
+
       .actions a.button,
       .actions button {
         width: 100%;
@@ -730,7 +777,7 @@
   <header class="topbar">
     <div class="shell">
       <div class="brand">Washer Dryer Decision</div>
-      <div class="checked">Checked 4 May 2026<br>Marks Electrical prices can move</div>
+      <div class="checked">Deep-dive checked 4 May 2026<br>Marks Electrical prices can move</div>
     </div>
   </header>
 
@@ -740,7 +787,7 @@
         <div>
           <div class="eyebrow">Final answer for today</div>
           <h1>Buy the Hotpoint.</h1>
-          <p class="hero-copy">It gives you the biggest useful drying load, the best wash-and-dry energy class in this group, and the lowest live price I found for the top choice. The others mostly lose on dryer size.</p>
+          <p class="hero-copy">It gives you the biggest useful drying load, the best wash-and-dry energy class in this group, and the lowest live price I found for the top choice. I re-checked the awkward bits: energy label, water use, stock, warranty, and noise.</p>
           <div class="decision-line" aria-label="Hotpoint summary">
             <div class="metric"><strong>10 / 7kg</strong><span>wash / dry load</span></div>
             <div class="metric"><strong>C / A</strong><span>wash+dry / wash energy</span></div>
@@ -757,6 +804,33 @@
           <div class="price-tag"><strong>&pound;476</strong><span>seen today</span></div>
           <img src="https://s3-eu-west-1.amazonaws.com/media.markselectrical.co.uk/item-images/zoom/869991707260.jpg" alt="Hotpoint NDD 10748 DA UK washer dryer">
         </figure>
+      </div>
+    </section>
+
+    <section class="sanity">
+      <div class="shell">
+        <div class="section-title">
+          <h2>Deep-Dive Check</h2>
+          <p>The recommendation only changes if noise, warranty, or a shallow space matters more than drying a proper load.</p>
+        </div>
+        <div class="sanity-grid">
+          <div class="sanity-item">
+            <strong>Drying load wins</strong>
+            <span>Hotpoint dries 7kg. The Haier options dry 6kg. The Samsung and LG options mostly dry 5kg.</span>
+          </div>
+          <div class="sanity-item">
+            <strong>Energy check passed</strong>
+            <span>Official label data confirms C wash+dry, A wash, 281 kWh per 100 wash+dry cycles, and 41 kWh per 100 wash cycles.</span>
+          </div>
+          <div class="sanity-item">
+            <strong>Buying today works</strong>
+            <span>Marks shows the Hotpoint in stock with free or next-day delivery from 5 May. The Haier 7+ shows low stock.</span>
+          </div>
+          <div class="sanity-item caveat">
+            <strong>Only real caveat</strong>
+            <span>It is louder at 79 dB and has 1-year labour cover. Choose the Haier 7+ if that worry matters more.</span>
+          </div>
+        </div>
       </div>
     </section>
 
