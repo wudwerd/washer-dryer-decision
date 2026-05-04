@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Washer Dryer Decision</title>
+  <meta name="description" content="A simple washer-dryer decision page with one clear recommendation.">
+  <meta property="og:title" content="Washer Dryer Decision">
+  <meta property="og:description" content="The simple answer: buy the Hotpoint, with one quiet backup.">
+  <meta property="og:image" content="https://s3-eu-west-1.amazonaws.com/media.markselectrical.co.uk/item-images/zoom/869991707260.jpg">
+  <meta name="theme-color" content="#0a6f72">
+  <style>
+    :root {
+      --ink: #162029;
+      --muted: #61707c;
+      --paper: #f6f8f3;
+      --surface: #ffffff;
+      --line: #dbe3dc;
+      --teal: #0a6f72;
+      --teal-dark: #074f52;
+      --coral: #d64a3a;
+      --gold: #d99821;
+      --blue: #345f9f;
+      --green: #2f7b55;
+      --shadow: 0 18px 45px rgba(22, 32, 41, 0.12);
+      --radius: 8px;
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    a.button {
+      min-height: 44px;
+      border: 0;
+      border-radius: var(--radius);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1rem;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    button:active,
+    a.button:active {
+      transform: translateY(1px);
+    }
+
+    .shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 248, 243, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar .shell {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .checked {
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: right;
+    }
+
+    .hero {
+      padding: 34px 0 24px;
+      background:
+        linear-gradient(180deg, #f6f8f3 0%, #edf4ee 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+      gap: 30px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.6rem;
+      border: 1px solid rgba(10, 111, 114, 0.24);
+      border-radius: 999px;
+      color: var(--teal-dark);
+      background: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 0.85rem 0 0.7rem;
+      font-size: clamp(2.4rem, 6vw, 5.6rem);
+      line-height: 0.94;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 670px;
+      margin: 0 0 1.15rem;
+      color: #36434d;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+    }
+
+    .decision-line {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .metric {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.8rem;
+      min-height: 84px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.28rem;
+      line-height: 1.1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 0.25rem;
+      color: var(--muted);
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 1rem;
+    }
+
+    .primary {
+      color: #fff;
+      background: var(--teal);
+      box-shadow: 0 12px 24px rgba(10, 111, 114, 0.2);
+    }
+
+    .primary:hover {
+      background: var(--teal-dark);
+    }
+
+    .secondary {
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 430px;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      padding: 26px 14px 0;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(10, 111, 114, 0.08), transparent 42%),
+        linear-gradient(0deg, rgba(216, 74, 58, 0.08), transparent 54%);
+      pointer-events: none;
+    }
+
+    .hero-visual img {
+      position: relative;
+      width: min(380px, 82%);
+      object-fit: contain;
+      filter: drop-shadow(0 24px 26px rgba(0, 0, 0, 0.16));
+    }
+
+    .price-tag {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      color: #fff;
+      background: var(--coral);
+      border-radius: var(--radius);
+      padding: 0.7rem 0.82rem;
+      box-shadow: 0 12px 24px rgba(216, 74, 58, 0.22);
+    }
+
+    .price-tag strong {
+      display: block;
+      font-size: 1.45rem;
+      line-height: 1;
+    }
+
+    .price-tag span {
+      display: block;
+      margin-top: 0.22rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      opacity: 0.9;
+    }
+
+    section {
+      padding: 30px 0;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.55rem, 3vw, 2.45rem);
+      letter-spacing: 0;
+      line-height: 1.05;
+    }
+
+    .section-title p {
+      max-width: 520px;
+      margin: 0;
+      color: var(--muted);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .chooser {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .choice-panel,
+    .result-panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 30px rgba(22, 32, 41, 0.07);
+    }
+
+    .choice-panel {
+      padding: 16px;
+    }
+
+    .toggle-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .toggle-row:last-child {
+      border-bottom: 0;
+    }
+
+    .toggle-row strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .toggle-row span {
+      display: block;
+      color: var(--muted);
+      margin-top: 0.2rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .switch {
+      position: relative;
+      width: 58px;
+      height: 34px;
+      flex: 0 0 auto;
+    }
+
+    .switch input {
+      position: absolute;
+      opacity: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: #cfd8d3;
+      transition: background 180ms ease;
+    }
+
+    .slider::after {
+      content: "";
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      left: 4px;
+      top: 4px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+      transition: transform 180ms ease;
+    }
+
+    .switch input:checked + .slider {
+      background: var(--teal);
+    }
+
+    .switch input:checked + .slider::after {
+      transform: translateX(24px);
+    }
+
+    .result-panel {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 16px;
+      padding: 16px;
+      align-items: center;
+      min-height: 100%;
+    }
+
+    .result-panel img {
+      max-height: 220px;
+      object-fit: contain;
+      margin: auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      width: max-content;
+      border-radius: 999px;
+      padding: 0.32rem 0.58rem;
+      background: #e6f4ef;
+      color: var(--green);
+      font-size: 0.75rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .result-panel h3 {
+      margin: 0.55rem 0 0.45rem;
+      font-size: clamp(1.35rem, 3vw, 2.15rem);
+      line-height: 1;
+    }
+
+    .result-panel p {
+      margin: 0 0 0.85rem;
+      color: #33414c;
+      font-weight: 700;
+    }
+
+    .mini-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0.9rem 0;
+    }
+
+    .mini-specs span {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.38rem 0.58rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 800;
+      background: #fbfcfa;
+    }
+
+    .shortlist {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .product {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 28px rgba(22, 32, 41, 0.06);
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: 210px 1fr;
+    }
+
+    .product-media {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #eef3ee;
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .product-media img {
+      max-height: 178px;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.12));
+    }
+
+    .product-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .verdict {
+      width: max-content;
+      border-radius: 999px;
+      padding: 0.3rem 0.55rem;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .buy {
+      background: var(--green);
+    }
+
+    .backup {
+      background: var(--blue);
+    }
+
+    .space {
+      background: var(--gold);
+    }
+
+    .budget {
+      background: var(--coral);
+    }
+
+    .skip {
+      background: #66717b;
+    }
+
+    .product h3 {
+      margin: 0;
+      font-size: 1.18rem;
+      line-height: 1.08;
+    }
+
+    .product p {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .spec-grid div {
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+      min-width: 0;
+    }
+
+    .spec-grid strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .spec-grid span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .message {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 210px;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .message textarea {
+      width: 100%;
+      min-height: 190px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--ink);
+      padding: 1rem;
+      font: inherit;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(22, 32, 41, 0.06);
+    }
+
+    .copy-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 10px 28px rgba(22, 32, 41, 0.06);
+    }
+
+    .copy-panel strong {
+      font-size: 1.15rem;
+      line-height: 1.08;
+    }
+
+    .copy-panel span {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 28px rgba(22, 32, 41, 0.06);
+    }
+
+    table {
+      width: 100%;
+      min-width: 900px;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eef3ee;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+
+    td {
+      font-weight: 700;
+    }
+
+    td small {
+      display: block;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 0.2rem;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .why {
+      max-width: 280px;
+      color: #33414c;
+    }
+
+    footer {
+      padding: 28px 0 36px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    footer a {
+      color: var(--teal-dark);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 880px) {
+      .hero-grid,
+      .chooser,
+      .message {
+        grid-template-columns: 1fr;
+      }
+
+      .shortlist {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        display: block;
+      }
+
+      .section-title p {
+        margin-top: 0.55rem;
+        text-align: left;
+      }
+
+      .hero-visual {
+        min-height: 360px;
+      }
+
+      .result-panel {
+        grid-template-columns: 120px 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .shell {
+        width: min(100% - 22px, 1120px);
+      }
+
+      .topbar .shell {
+        min-height: 54px;
+      }
+
+      .checked {
+        font-size: 0.72rem;
+      }
+
+      .hero {
+        padding-top: 22px;
+      }
+
+      .hero h1 {
+        font-size: 3.35rem;
+      }
+
+      .decision-line {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .actions a.button,
+      .actions button {
+        width: 100%;
+      }
+
+      .hero-visual {
+        min-height: 325px;
+      }
+
+      .hero-visual img {
+        width: min(300px, 82%);
+      }
+
+      .price-tag {
+        top: 12px;
+        right: 12px;
+      }
+
+      .result-panel {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+
+      .result-panel img {
+        max-height: 180px;
+      }
+
+      .message textarea {
+        min-height: 240px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell">
+      <div class="brand">Washer Dryer Decision</div>
+      <div class="checked">Checked 4 May 2026<br>Marks Electrical prices can move</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <div class="eyebrow">Final answer for today</div>
+          <h1>Buy the Hotpoint.</h1>
+          <p class="hero-copy">It gives you the biggest useful drying load, the best wash-and-dry energy class in this group, and the lowest live price I found for the top choice. The others mostly lose on dryer size.</p>
+          <div class="decision-line" aria-label="Hotpoint summary">
+            <div class="metric"><strong>10 / 7kg</strong><span>wash / dry load</span></div>
+            <div class="metric"><strong>C / A</strong><span>wash+dry / wash energy</span></div>
+            <div class="metric"><strong>&pound;476</strong><span>live page price seen</span></div>
+            <div class="metric"><strong>79 dB</strong><span>main compromise</span></div>
+          </div>
+          <div class="actions">
+            <a class="button primary" href="https://markselectrical.co.uk/869991707260_hotpoint-washer-dryer" target="_blank" rel="noopener">Buy Hotpoint</a>
+            <a class="button secondary" href="#message">Message to send</a>
+            <a class="button secondary" href="washer_dryer_decision_sheet.pdf">PDF backup</a>
+          </div>
+        </div>
+        <figure class="hero-visual" aria-label="Hotpoint NDD 10748 DA UK washer dryer">
+          <div class="price-tag"><strong>&pound;476</strong><span>seen today</span></div>
+          <img src="https://s3-eu-west-1.amazonaws.com/media.markselectrical.co.uk/item-images/zoom/869991707260.jpg" alt="Hotpoint NDD 10748 DA UK washer dryer">
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <div class="section-title">
+          <h2>Decision Helper</h2>
+          <p>The choice changes only if noise or cabinet depth matters more than drying a proper load.</p>
+        </div>
+        <div class="chooser">
+          <div class="choice-panel">
+            <label class="toggle-row">
+              <span>
+                <strong>We dry proper loads often</strong>
+                <span>Fewer half-loads, less waiting, less faff.</span>
+              </span>
+              <span class="switch">
+                <input id="dryLoads" type="checkbox" checked>
+                <span class="slider"></span>
+              </span>
+            </label>
+            <label class="toggle-row">
+              <span>
+                <strong>The machine is near living space</strong>
+                <span>Lower noise and longer labour warranty matter.</span>
+              </span>
+              <span class="switch">
+                <input id="quiet" type="checkbox">
+                <span class="slider"></span>
+              </span>
+            </label>
+            <label class="toggle-row">
+              <span>
+                <strong>The space is shallow</strong>
+                <span>A depth around 480mm becomes the deciding factor.</span>
+              </span>
+              <span class="switch">
+                <input id="slim" type="checkbox">
+                <span class="slider"></span>
+              </span>
+            </label>
+          </div>
+          <div class="result-panel" id="resultPanel" aria-live="polite">
+            <img id="resultImage" src="https://s3-eu-west-1.amazonaws.com/media.markselectrical.co.uk/item-images/zoom/869991707260.jpg" alt="Recommended washer dryer">
+            <div>
+              <span class="badge" id="resultBadge">Best overall</span>
+              <h3 id="resultTitle">Hotpoint NDD 10748 DA UK</h3>
+              <p id="resultCopy">The best everyday pick because the 7kg dryer is the practical win, and it has the strongest wash-and-dry energy rating here.</p>
+              <div class="mini-specs" id="resultSpecs">
+                <span>10 / 7kg</span><span>C / A energy</span><span>&pound;476</span><span>79 dB</span>
+              </div>
+              <a class="button primary" id="resultLink" href="https://markselectrical.co.uk/869991707260_hotpoint-washer-dryer" target="_blank" rel="noopener">Open this one</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <div class="section-title">
+          <h2>Shortlist</h2>
+          <p>Three choices are worth thinking about. Five are noise.</p>
+        </div>
+        <div class="shortlist">
+          <article class="product">
+            <div class="product-media"><img src="https://s3-eu-west-1.amazonaws.com/media.markselectrical.co.uk/item-images/zoom/869991707260.jpg" alt="Hotpoint washer dryer"></div>
+            <div class="product-body">
+              <span class="verdict buy">Buy</span>
+              <h3>Hotpoint NDD 10748 DA UK</h3>
+              <p>Best overall. It dries the most, costs less than several weaker options, and has the best combined energy rating.</p>
+              <div class="spec-grid">
+                <div><strong>10 / 7kg</strong><span>capacity</span></div>
+                <div><strong>C / A</strong><span>energy</span></div>
+                <div><strong>&pound;476</strong><span>price seen</span></div>
+                <div><strong>79 dB</strong><span>noise</span></div>
+              </div>
+              <a class="button primary" href="https://markselectrical.co.uk/869991707260_hotpoint-washer-dryer" target="_blank" rel="noopener">Buy Hotpoint</a>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-media"><img src="https://s3-eu-west-1.amazonaws.com/media.markselectrical.co.uk/item-images/zoom/31020344.jpg" alt="Haier I-Pro Series 7+ washer dryer"></div>
+            <div class="product-body">
+              <span class="verdict backup">Quiet backup</span>
+              <h3>Haier I-Pro Series 7+</h3>
+              <p>Pick this if the machine is near where you sit. Quieter, better labour warranty, but smaller drying load.</p>
+              <div class="spec-grid">
+                <div><strong>10 / 6kg</strong><span>capacity</span></div>
+                <div><strong>D / A</strong><span>energy</span></div>
+                <div><strong>&pound;499</strong><span>price seen</span></div>
+                <div><strong>72 dB</strong><span>noise</span></div>
+              </div>
+              <a class="button secondary" href="https://markselectrical.co.uk/31020344_haier-washer-dryer" target="_blank" rel="noopener">Open Haier</a>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-media"><img src="https://s3-eu-west-1.amazonaws.com/media.markselectrical.co.uk/item-images/zoom/WD90DG5G34BEEU.jpg" alt="Samsung slim washer dryer"></div>
+            <div class="product-body">
+              <span class="verdict space">Only for tight space</span>
+              <h3>Samsung WD90DG5G34BEEU</h3>
+              <p>The sensible space-saving option. The 480mm depth is the reason to choose it, not the 5kg dryer.</p>
+              <div class="spec-grid">
+                <div><strong>9 / 5kg</strong><span>capacity</span></div>
+                <div><strong>E / A</strong><span>energy</span></div>
+                <div><strong>&pound;499</strong><span>price seen</span></div>
+                <div><strong>72 dB</strong><span>noise</span></div>
+              </div>
+              <a class="button secondary" href="https://markselectrical.co.uk/wd90dg5g34beeu_samsung-washer-dryer" target="_blank" rel="noopener">Open Samsung</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="message">
+      <div class="shell">
+        <div class="section-title">
+          <h2>Message To Send</h2>
+          <p>Short, calm, and decisive.</p>
+        </div>
+        <div class="message">
+          <textarea id="wifeMessage" readonly>After comparing them properly, I think we should get the Hotpoint NDD 10748 DA UK. It is the most sensible one rather than the flashiest one. It has the biggest useful drying capacity at 7kg, the best wash-and-dry energy rating of the options, and it is cheaper than several weaker machines. The Samsung and LG ones look good but mostly only dry 5kg, which means more half-loads and more faff. The only alternative I would consider is the Haier I-Pro Series 7+ if we care more about noise, but overall I think the Hotpoint is the right one. Let's get that.</textarea>
+          <div class="copy-panel">
+            <strong>Ready to paste into WhatsApp.</strong>
+            <span id="copyStatus">This keeps it to one decision with one backup.</span>
+            <button class="primary" id="copyButton" type="button">Copy message</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <div class="section-title">
+          <h2>Full Comparison</h2>
+          <p>Sorted by what I would actually do.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Verdict</th>
+                <th>Model</th>
+                <th>Price seen</th>
+                <th>Wash / dry</th>
+                <th>Energy</th>
+                <th>Noise</th>
+                <th>Warranty</th>
+                <th>Plain-English reason</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="verdict buy">Buy</span></td>
+                <td>Hotpoint NDD 10748 DA UK</td>
+                <td>&pound;476</td>
+                <td>10 / 7kg</td>
+                <td>C wash+dry<br><small>A wash</small></td>
+                <td>79 dB</td>
+                <td>10 parts / 1 labour</td>
+                <td class="why">Best useful dryer, best combined energy class, strong price.</td>
+              </tr>
+              <tr>
+                <td><span class="verdict backup">Backup</span></td>
+                <td>Haier I-Pro Series 7+</td>
+                <td>&pound;499</td>
+                <td>10 / 6kg</td>
+                <td>D wash+dry<br><small>A wash</small></td>
+                <td>72 dB</td>
+                <td>10 parts / 5 labour</td>
+                <td class="why">Best alternative if noise and warranty matter more than dryer size.</td>
+              </tr>
+              <tr>
+                <td><span class="verdict space">Tight space</span></td>
+                <td>Samsung WD90DG5G34BEEU</td>
+                <td>&pound;499</td>
+                <td>9 / 5kg</td>
+                <td>E wash+dry<br><small>A wash</small></td>
+                <td>72 dB</td>
+                <td>5 parts / labour</td>
+                <td class="why">Only choose this if the 480mm depth solves the fit.</td>
+              </tr>
+              <tr>
+                <td><span class="verdict budget">Budget</span></td>
+                <td>Hoover HD 496AMBCB/1-80</td>
+                <td>&pound;439</td>
+                <td>9 / 6kg</td>
+                <td>D wash+dry<br><small>A wash</small></td>
+                <td>78 dB</td>
+                <td>10 parts / 1 labour</td>
+                <td class="why">Cheapest acceptable option, but not a nicer decision than Hotpoint.</td>
+              </tr>
+              <tr>
+                <td><span class="verdict skip">Skip</span></td>
+                <td>Haier HWD100B14959SNUK</td>
+                <td>&pound;499</td>
+                <td>10 / 6kg</td>
+                <td>D wash+dry<br><small>A wash</small></td>
+                <td>72 dB</td>
+                <td>5 parts / 2 labour</td>
+                <td class="why">Too close to the better Haier 7+ with weaker labour cover.</td>
+              </tr>
+              <tr>
+                <td><span class="verdict skip">Skip</span></td>
+                <td>LG W4X1095NNK</td>
+                <td>&pound;539</td>
+                <td>9 / 5kg</td>
+                <td>E wash+dry<br><small>A wash</small></td>
+                <td>75 dB</td>
+                <td>5 parts / labour</td>
+                <td class="why">Good brand, but weaker value here because of the 5kg dryer.</td>
+              </tr>
+              <tr>
+                <td><span class="verdict skip">Skip</span></td>
+                <td>Samsung WD80TA046BE</td>
+                <td>&pound;459</td>
+                <td>8 / 5kg</td>
+                <td>E wash+dry<br><small>C wash</small></td>
+                <td>73 dB</td>
+                <td>5 parts / labour</td>
+                <td class="why">Smallest washer and dryer. The saving is not enough.</td>
+              </tr>
+              <tr>
+                <td><span class="verdict skip">Skip</span></td>
+                <td>Haier HWD90-B14367GUUK</td>
+                <td>&pound;579</td>
+                <td>9 / 6kg</td>
+                <td>D wash+dry<br><small>A wash</small></td>
+                <td>70 dB</td>
+                <td>10 parts / 5 labour</td>
+                <td class="why">Quietest on paper, but too expensive versus the Haier 7+.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      Product details and prices were checked from Marks Electrical product pages on 4 May 2026. Sources:
+      <a href="https://markselectrical.co.uk/869991707260_hotpoint-washer-dryer">Hotpoint</a>,
+      <a href="https://markselectrical.co.uk/31020344_haier-washer-dryer">Haier 7+</a>,
+      <a href="https://markselectrical.co.uk/wd90dg5g34beeu_samsung-washer-dryer">Samsung slim</a>,
+      <a href="https://markselectrical.co.uk/31010883_hoover-washer-dryer">Hoover</a>,
+      <a href="https://markselectrical.co.uk/31020339_haier-washer-dryer">Haier Series 5</a>,
+      <a href="https://markselectrical.co.uk/w4x1095nnk_lg-washer-dryer">LG</a>,
+      <a href="https://markselectrical.co.uk/wd80ta046be_samsung-washer-dryer">Samsung WD80</a>,
+      <a href="https://markselectrical.co.uk/31021009_haier-washer-dryer">Haier X7</a>.
+    </div>
+  </footer>
+
+  <script>
+    const picks = {
+      hotpoint: {
+        badge: "Best overall",
+        title: "Hotpoint NDD 10748 DA UK",
+        copy: "The best everyday pick because the 7kg dryer is the practical win, and it has the strongest wash-and-dry energy rating here.",
+        specs: ["10 / 7kg", "C / A energy", "£476", "79 dB"],
+        image: "https://s3-eu-west-1.amazonaws.com/media.markselectrical.co.uk/item-images/zoom/869991707260.jpg",
+        link: "https://markselectrical.co.uk/869991707260_hotpoint-washer-dryer"
+      },
+      haier: {
+        badge: "Quiet backup",
+        title: "Haier I-Pro Series 7+",
+        copy: "Choose this if the machine is near living space. It is quieter and has stronger labour cover, but dries 1kg less than the Hotpoint.",
+        specs: ["10 / 6kg", "D / A energy", "£499", "72 dB"],
+        image: "https://s3-eu-west-1.amazonaws.com/media.markselectrical.co.uk/item-images/zoom/31020344.jpg",
+        link: "https://markselectrical.co.uk/31020344_haier-washer-dryer"
+      },
+      samsung: {
+        badge: "Tight-space choice",
+        title: "Samsung WD90DG5G34BEEU",
+        copy: "Choose this only if depth is the problem. It is about 480mm deep, but the 5kg dryer is the trade-off.",
+        specs: ["9 / 5kg", "E / A energy", "£499", "480mm deep"],
+        image: "https://s3-eu-west-1.amazonaws.com/media.markselectrical.co.uk/item-images/zoom/WD90DG5G34BEEU.jpg",
+        link: "https://markselectrical.co.uk/wd90dg5g34beeu_samsung-washer-dryer"
+      }
+    };
+
+    const dryLoads = document.querySelector("#dryLoads");
+    const quiet = document.querySelector("#quiet");
+    const slim = document.querySelector("#slim");
+    const resultImage = document.querySelector("#resultImage");
+    const resultBadge = document.querySelector("#resultBadge");
+    const resultTitle = document.querySelector("#resultTitle");
+    const resultCopy = document.querySelector("#resultCopy");
+    const resultSpecs = document.querySelector("#resultSpecs");
+    const resultLink = document.querySelector("#resultLink");
+
+    function currentPick() {
+      if (slim.checked) return picks.samsung;
+      if (quiet.checked && !dryLoads.checked) return picks.haier;
+      if (quiet.checked && dryLoads.checked) return picks.haier;
+      return picks.hotpoint;
+    }
+
+    function renderPick() {
+      const pick = currentPick();
+      resultImage.src = pick.image;
+      resultImage.alt = pick.title;
+      resultBadge.textContent = pick.badge;
+      resultTitle.textContent = pick.title;
+      resultCopy.textContent = pick.copy;
+      resultSpecs.innerHTML = pick.specs.map((item) => `<span>${item}</span>`).join("");
+      resultLink.href = pick.link;
+    }
+
+    [dryLoads, quiet, slim].forEach((input) => input.addEventListener("change", renderPick));
+    renderPick();
+
+    const copyButton = document.querySelector("#copyButton");
+    const wifeMessage = document.querySelector("#wifeMessage");
+    const copyStatus = document.querySelector("#copyStatus");
+
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(wifeMessage.value);
+        copyStatus.textContent = "Copied. The decision is ready to send.";
+      } catch (error) {
+        wifeMessage.focus();
+        wifeMessage.select();
+        copyStatus.textContent = "Select the text above and copy it.";
+      }
+    });
+  </script>
+</body>
+</html>
